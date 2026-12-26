@@ -409,9 +409,14 @@ def _to_content(
         elif token_name == "open_closing_tag":
             tag_text = []
             for token in iter_tokens:
-                if token.name == "end_tag":
+                if token.name in ("end_tag", "eof"):
                     break
                 tag_text.append(token.value)
+            if token.name == "eof":
+                text_content = "[/" + "".join(tag_text)
+                text_append(text_content)
+                position += len(text_content)
+                break
             closing_tag = "".join(tag_text).strip()
             normalized_closing_tag = normalize_markup_tag(closing_tag)
             if normalized_closing_tag:

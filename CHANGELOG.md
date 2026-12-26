@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- Fixed incomplete closing tags such as `[/` raising `MarkupError` instead of displaying as text https://github.com/Textualize/textual/issues/6155
+
 ## [8.2.8] - 2026-06-30
 
 ### Fixed

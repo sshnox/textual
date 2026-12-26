@@ -17,6 +17,10 @@ from textual.markup import MarkupError, to_content
         ("[  ]", Content("[  ]")),
         ("[0", Content("[0")),
         ("[0]", Content("[0]")),
+        # https://github.com/Textualize/textual/issues/6155
+        ("[/", Content("[/")),
+        ("[/red ", Content("[/red ")),
+        ("[red]a[/red", Content("a[/red", [Span(0, 6, "red")])),
         ("[red", Content("[red")),
         ("[red]", Content("")),
         ("foo", Content("foo")),
